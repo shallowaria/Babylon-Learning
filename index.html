@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Babylon.js Playground</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+
+  <!-- Babylon globals (kept so window.BABYLON is available if your app expects it) -->
+  <script src="https://assets.babylonjs.com/generated/Assets.js"></script>
+  <script src="https://cdn.babylonjs.com/recast.js"></script>
+  <script src="https://cdn.babylonjs.com/ammo.js"></script>
+  <script src="https://cdn.babylonjs.com/havok/HavokPhysics_umd.js"></script>
+  <script src="https://cdn.babylonjs.com/cannon.js"></script>
+  <script src="https://cdn.babylonjs.com/Oimo.js"></script>
+  <script src="https://cdn.babylonjs.com/earcut.min.js"></script>
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="https://cdn.babylonjs.com/materialsLibrary/babylonjs.materials.min.js"></script>
+  <script src="https://cdn.babylonjs.com/proceduralTexturesLibrary/babylonjs.proceduralTextures.min.js"></script>
+  <script src="https://cdn.babylonjs.com/postProcessesLibrary/babylonjs.postProcess.min.js"></script>
+  <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.js"></script>
+  <script src="https://cdn.babylonjs.com/serializers/babylonjs.serializers.min.js"></script>
+  <script src="https://cdn.babylonjs.com/gui/babylon.gui.min.js"></script>
+  <script src="https://cdn.babylonjs.com/addons/babylonjs.addons.min.js"></script>
+  <script src="https://cdn.babylonjs.com/inspector/babylon.inspector.bundle.js"></script>
+
+  <style>
+    html,body,#renderCanvas{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000}
+  </style>
+</head>
+<body>
+  <canvas id="renderCanvas"></canvas>
+  <script type="module">
+    // Turn bundle text into a module URL
+    const code = "// snapshot:index.ts\nvar Playground = class {\n  static CreateScene(engine, canvas) {\n    var scene = new BABYLON.Scene(engine);\n    var camera = new BABYLON.ArcRotateCamera(\"camera\", BABYLON.Tools.ToRadians(0), BABYLON.Tools.ToRadians(57.3), 10, BABYLON.Vector3.Zero(), scene);\n    camera.attachControl(canvas, true);\n    camera.attachControl(canvas, true);\n    var light = new BABYLON.HemisphericLight(\"light\", new BABYLON.Vector3(0, 1, 0), scene);\n    light.intensity = 0.7;\n    var ground = BABYLON.MeshBuilder.CreateGround(\"ground\", { width: 6, height: 6 }, scene);\n    const groundMaterial = new BABYLON.StandardMaterial(\"Ground Material\", scene);\n    groundMaterial.diffuseColor = BABYLON.Color3.Red();\n    let groundTexture = new BABYLON.Texture(Assets.textures.checkerboard_basecolor_png.path);\n    groundMaterial.diffuseTexture = groundTexture;\n    ground.material = groundMaterial;\n    BABYLON.ImportMeshAsync(Assets.meshes.Yeti.rootUrl + Assets.meshes.Yeti.filename, scene, { meshNames: \"\" }).then((result) => {\n      result.meshes[0].scaling = new BABYLON.Vector3(0.1, 0.1, 0.1);\n    });\n    return scene;\n  }\n};\nexport {\n  Playground\n};\n//# sourceMappingURL=data:application/json;base64,ewogICJ2ZXJzaW9uIjogMywKICAic291cmNlcyI6IFsiZmlsZTovLy9wZy9pbmRleC50cyJdLAogICJzb3VyY2VzQ29udGVudCI6IFsiY2xhc3MgUGxheWdyb3VuZCB7XG4gICAgcHVibGljIHN0YXRpYyBDcmVhdGVTY2VuZShlbmdpbmU6IEJBQllMT04uRW5naW5lLCBjYW52YXM6IEhUTUxDYW52YXNFbGVtZW50KTogQkFCWUxPTi5TY2VuZSB7XG4gICAgICAgIC8vIFRoaXMgY3JlYXRlcyBhIGJhc2ljIEJhYnlsb24gU2NlbmUgb2JqZWN0IChub24tbWVzaClcbiAgICAgICAgdmFyIHNjZW5lID0gbmV3IEJBQllMT04uU2NlbmUoZW5naW5lKTtcblxuICAgICAgICB2YXIgY2FtZXJhID0gbmV3IEJBQllMT04uQXJjUm90YXRlQ2FtZXJhKFwiY2FtZXJhXCIsIEJBQllMT04uVG9vbHMuVG9SYWRpYW5zKDApLCBCQUJZTE9OLlRvb2xzLlRvUmFkaWFucyg1Ny4zKSwgMTAsIEJBQllMT04uVmVjdG9yMy5aZXJvKCksIHNjZW5lKTtcbiAgICAgICAgY2FtZXJhLmF0dGFjaENvbnRyb2woY2FudmFzLCB0cnVlKTtcblxuICAgICAgICAvLyBUaGlzIGF0dGFjaGVzIHRoZSBjYW1lcmEgdG8gdGhlIGNhbnZhc1xuICAgICAgICBjYW1lcmEuYXR0YWNoQ29udHJvbChjYW52YXMsIHRydWUpO1xuXG4gICAgICAgIC8vIFRoaXMgY3JlYXRlcyBhIGxpZ2h0LCBhaW1pbmcgMCwxLDAgLSB0byB0aGUgc2t5IChub24tbWVzaClcbiAgICAgICAgdmFyIGxpZ2h0ID0gbmV3IEJBQllMT04uSGVtaXNwaGVyaWNMaWdodChcImxpZ2h0XCIsIG5ldyBCQUJZTE9OLlZlY3RvcjMoMCwgMSwgMCksIHNjZW5lKTtcbiAgICAgICAgLy8gRGVmYXVsdCBpbnRlbnNpdHkgaXMgMS4gTGV0J3MgZGltIHRoZSBsaWdodCBhIHNtYWxsIGFtb3VudFxuICAgICAgICBsaWdodC5pbnRlbnNpdHkgPSAwLjc7XG5cbiAgICAgICAgLy8gT3VyIGJ1aWx0LWluICdncm91bmQnIHNoYXBlLlxuICAgICAgICB2YXIgZ3JvdW5kID0gQkFCWUxPTi5NZXNoQnVpbGRlci5DcmVhdGVHcm91bmQoXCJncm91bmRcIiwge3dpZHRoOiA2LCBoZWlnaHQ6IDZ9LCBzY2VuZSk7XG4gICAgICAgIGNvbnN0IGdyb3VuZE1hdGVyaWFsID0gbmV3IEJBQllMT04uU3RhbmRhcmRNYXRlcmlhbChcIkdyb3VuZCBNYXRlcmlhbFwiLCBzY2VuZSk7XG4gICAgICAgIGdyb3VuZE1hdGVyaWFsLmRpZmZ1c2VDb2xvciA9IEJBQllMT04uQ29sb3IzLlJlZCgpO1xuICAgICAgICBsZXQgZ3JvdW5kVGV4dHVyZSA9IG5ldyBCQUJZTE9OLlRleHR1cmUoQXNzZXRzLnRleHR1cmVzLmNoZWNrZXJib2FyZF9iYXNlY29sb3JfcG5nLnBhdGgpXG4gICAgICAgIGdyb3VuZE1hdGVyaWFsLmRpZmZ1c2VUZXh0dXJlID0gZ3JvdW5kVGV4dHVyZTtcbiAgICAgICAgZ3JvdW5kLm1hdGVyaWFsID0gZ3JvdW5kTWF0ZXJpYWw7XG4gICAgICAgIFxuICAgICAgICBCQUJZTE9OLkltcG9ydE1lc2hBc3luYyhBc3NldHMubWVzaGVzLllldGkucm9vdFVybCArIEFzc2V0cy5tZXNoZXMuWWV0aS5maWxlbmFtZSwgc2NlbmUsIHsgbWVzaE5hbWVzOiBcIlwiIH0pLnRoZW4oKHJlc3VsdCk9PiB7XG4gICAgICAgIHJlc3VsdC5tZXNoZXNbMF0uc2NhbGluZyA9IG5ldyBCQUJZTE9OLlZlY3RvcjMoMC4xLCAwLjEsIDAuMSk7XG4gICAgICAgIH0pO1xuXG4gICAgICAgIHJldHVybiBzY2VuZTtcbiAgICB9XG59XG5leHBvcnQgeyBQbGF5Z3JvdW5kIH07XG4iXSwKICAibWFwcGluZ3MiOiAiO0FBQUEsSUFBTSxhQUFOLE1BQWdCO0VBQ0wsT0FBTyxZQUFZLFFBQXdCLFFBQXlCO0FBRXZFLFFBQUksUUFBUSxJQUFJLFFBQVEsTUFBTSxNQUFNO0FBRXBDLFFBQUksU0FBUyxJQUFJLFFBQVEsZ0JBQWdCLFVBQVUsUUFBUSxNQUFNLFVBQVUsQ0FBQyxHQUFHLFFBQVEsTUFBTSxVQUFVLElBQUksR0FBRyxJQUFJLFFBQVEsUUFBUSxLQUFJLEdBQUksS0FBSztBQUMvSSxXQUFPLGNBQWMsUUFBUSxJQUFJO0FBR2pDLFdBQU8sY0FBYyxRQUFRLElBQUk7QUFHakMsUUFBSSxRQUFRLElBQUksUUFBUSxpQkFBaUIsU0FBUyxJQUFJLFFBQVEsUUFBUSxHQUFHLEdBQUcsQ0FBQyxHQUFHLEtBQUs7QUFFckYsVUFBTSxZQUFZO0FBR2xCLFFBQUksU0FBUyxRQUFRLFlBQVksYUFBYSxVQUFVLEVBQUMsT0FBTyxHQUFHLFFBQVEsRUFBQyxHQUFHLEtBQUs7QUFDcEYsVUFBTSxpQkFBaUIsSUFBSSxRQUFRLGlCQUFpQixtQkFBbUIsS0FBSztBQUM1RSxtQkFBZSxlQUFlLFFBQVEsT0FBTyxJQUFHO0FBQ2hELFFBQUksZ0JBQWdCLElBQUksUUFBUSxRQUFRLE9BQU8sU0FBUywyQkFBMkIsSUFBSTtBQUN2RixtQkFBZSxpQkFBaUI7QUFDaEMsV0FBTyxXQUFXO0FBRWxCLFlBQVEsZ0JBQWdCLE9BQU8sT0FBTyxLQUFLLFVBQVUsT0FBTyxPQUFPLEtBQUssVUFBVSxPQUFPLEVBQUUsV0FBVyxHQUFFLENBQUUsRUFBRSxLQUFLLENBQUMsV0FBUztBQUMzSCxhQUFPLE9BQU8sQ0FBQyxFQUFFLFVBQVUsSUFBSSxRQUFRLFFBQVEsS0FBSyxLQUFLLEdBQUc7SUFDNUQsQ0FBQztBQUVELFdBQU87RUFDWDs7IiwKICAibmFtZXMiOiBbXQp9Cg==\n";
+    const blob = new Blob([code], { type: 'text/javascript' });
+    const url = URL.createObjectURL(blob);
+
+    const BABYLON = window.BABYLON;
+    const canvas = document.getElementById('renderCanvas');
+
+    // Import your bundled app (which exports createScene / default)
+    const mod = await import(url);
+
+    let engine = null;
+    if (typeof mod.createEngine === 'function') {
+      try { engine = await mod.createEngine(); } catch {}
+    }
+    if (!engine) {
+      engine = new BABYLON.Engine(canvas, true, { preserveDrawingBuffer: true, stencil: true });
+    }
+    window.engine = engine; window.canvas = canvas;
+
+    let createScene = mod.createScene || mod.default;
+    if (!createScene && mod.Playground?.CreateScene) createScene = (e,c)=>mod.Playground.CreateScene(e,c);
+    if (!createScene) throw new Error('No createScene() export found.');
+
+    const scene = await (createScene(engine, canvas) ?? createScene());
+    engine.runRenderLoop(()=>scene.render());
+    addEventListener('resize', ()=>engine.resize());
+
+    addEventListener('unload', ()=> URL.revokeObjectURL(url));
+  </script>
+</body>
+</html>
